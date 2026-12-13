@@ -5,6 +5,16 @@ description: Write ~30-60 s Minecraft short scripts (narration EN + ID, in-game 
 
 # Minecraft shorts
 
+
+## House adaptation — how lugas works
+
+- Kerjakan dulu sampai selesai, baru lapor singkat dalam bahasa Indonesia santai — sertakan path `SCRIPT.md` final dalam pesan yang sama.
+- Storyboard dulu sebelum produksi apa pun: tabel narasi + picture-per-word adalah storyboard skill ini; jangan lompat ke test/rekam sebelum tabel itu terkunci.
+- File channel / house rule project (mis. `PRODUCTION_RULES.md` dan file aturan sejenis di project terkait) mengalahkan panduan generik di skill ini kalau bentrok.
+- Kalau tugas melebar dari script ke render/produksi: scratch dan render wajib di `~/workspace`, jangan pernah di `/tmp`; satu render pada satu waktu (VM ~1,5 CPU shared, 6 GB RAM, tanpa GPU); file render final itu sendiri wajib diverifikasi (frame + audio) sebelum disebut selesai — jangan lapor selesai hanya dari klaim build/QC.
+- Pilih dan kombinasikan skill lain yang paling optimal sendiri tanpa tanya per skill.
+- Jangan mengarang hasil test in-game, view count, atau mekanik: hasil hanya dari test yang benar-benar dijalankan / sumber yang dicatat.
+
 Two formulas. Pick by what the user asks for. If unsure, offer one idea of each.
 
 | Formula | When | File |
@@ -52,6 +62,12 @@ Before a new idea: `python scripts/gold/gold_check.py due` (repo animated-shorts
 When the user says a short is uploaded: `gold_check.py register <slug> <url> <date> minecraft-shorts`; 7 days later
 `gold_check.py ingest <channel Shorts table>` (vidIQ channel_analytics or a free Studio CSV export). GOLD → ≤ 3 lines in
 LESSONS.md, ANTI → 1 line in ANTI.md.
+
+## Verify before delivering, and failure handling
+
+- Before handing over `SCRIPT.md`, verify: EN and ID full-narration blocks match the narration table beat-for-beat; ID syllable count is ≤ ~1.3× EN per beat; every [T] line has a test-table row with an expected result, a source, and a fallback line in both languages; titles exist in both languages.
+- If the novelty search fails (e.g. `yt_dlp` errors, no network, or no results returned), do not claim the idea is novel — mark the novelty check as not run in the delivery note and let the user decide.
+- If an in-game test cannot be run or contradicts the expected result, keep the fallback line and note the actual result; never finalise beats 5–6 from an expected result alone.
 
 ## Shared rules (both formulas)
 - **Voice (user decision 2026-12-01):** every script (EN + ID) passes `~/.claude/skills/minecraft-story/VOICE.md`: delivery may be borrowed from reference channels (connectors, Q&A, casual asides), topic/premise/payoff/punchlines stay ours; max one of each AI trick; ID written fresh in casual spoken Indonesian, not translated.
